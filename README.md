@@ -131,7 +131,7 @@ This ensures:
 - **app**: Next.js application
 
 ### Run with Docker
-```bash
+
 docker-compose up --build -d
  
  App runs on: http://localhost:3000
