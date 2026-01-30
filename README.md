@@ -1,36 +1,175 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Partnr Docs Portal
 
-## Getting Started
+A high-performance, multi-language documentation portal built with **Next.js App Router**, designed to demonstrate modern documentation architecture using **Incremental Static Regeneration (ISR)**, **internationalization (i18n)**, and a **production-ready UI**.
 
-First, run the development server:
+This project simulates a real-world SaaS documentation platform with versioned docs, language switching, search, API reference rendering, and a dark-theme user experience.
 
+---
+
+## 🚀 Project Objectives
+
+The goal of this project is to:
+
+- Build a **real-world documentation portal** similar to product docs used by modern SaaS companies.
+- Demonstrate **ISR (Incremental Static Regeneration)** for fast, scalable documentation.
+- Implement **i18n with sub-path routing** for global users.
+- Provide a **professional UI** with sidebar navigation, search, versioning, and theming.
+- Run the entire application in a **containerized Docker environment**.
+
+---
+
+## 🛠 Tech Stack
+
+- **Next.js 16 (App Router)**
+- **React + TypeScript**
+- **Tailwind CSS**
+- **Docker & Docker Compose**
+- **Swagger UI React**
+- **ISR (Incremental Static Regeneration)**
+
+---
+
+
+---
+
+## 🌍 Internationalization (i18n)
+
+The application supports **4 languages** using sub-path routing:
+
+- English → `/en/docs/...`
+- Spanish → `/es/docs/...`
+- French → `/fr/docs/...`
+- German → `/de/docs/...`
+
+The **language switcher** updates the URL and renders localized content dynamically.
+
+---
+
+## 📄 Documentation Pages & ISR
+
+- Route pattern:  
+/[locale]/docs/v[1-3]/[slug]
+
+- All documentation pages are:
+- **Statically generated**
+- **Revalidated every 60 seconds** using ISR
+
+This ensures:
+- Fast initial loads
+- Automatic background updates without full rebuilds
+
+---
+
+## 🔍 Search
+
+- Client-side search bar for documentation content
+- Includes:
+- Search input
+- Results container
+- No-results state
+- Designed to be easily replaceable with Algolia DocSearch
+
+---
+
+## 📚 Sidebar Navigation
+
+- Collapsible sidebar for documentation navigation
+- Displays links based on:
+- Current language
+- Selected documentation version
+- Each link includes test-friendly `data-testid` attributes
+
+---
+
+## 🔄 Version Selector
+
+- Supports documentation versions:
+- v1
+- v2
+- v3
+- Changing versions updates the URL while preserving the current page slug
+
+---
+
+## 🎨 Theme Support
+
+- Dark / Light theme toggle
+- Defaults to system preference
+- Implemented using a clean, accessible UI
+
+---
+
+## 📑 Table of Contents (TOC)
+
+- Auto-generated TOC for each documentation page
+- Links to headings within the page
+- Enhances navigation for long technical docs
+
+---
+
+## 💬 Feedback Widget
+
+- Simple feedback form available on documentation pages
+- Allows users to submit comments
+- Displays a success message on submission (mock backend)
+
+---
+
+## 📎 API Reference
+
+- Route: `/api-reference`
+- Renders API documentation using **Swagger UI**
+- Loads specification from:
+ /public/openapi.json
+
+ 
+---
+
+## 🐳 Docker Setup
+
+### Services
+- **app**: Next.js application
+
+### Run with Docker
 ```bash
+docker-compose up --build -d
+ 
+ App runs on: http://localhost:3000
+
+Healthcheck verifies app availability automatically
+
+⚙ Environment Variables
+
+A .env.example file is included to document required environment variables.
+
+NEXT_PUBLIC_SITE_NAME=Partnr Docs
+NODE_ENV=development
+
+
+No real secrets are included.
+
+▶ Running Locally (Without Docker)
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Open:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+http://localhost:3000/en/docs/v1/introduction
 
-## Learn More
+✅ Key Learnings
 
-To learn more about Next.js, take a look at the following resources:
+Implementing ISR with App Router
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Handling async route params safely
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Designing scalable documentation architecture
 
-## Deploy on Vercel
+Building production-ready UI with testing hooks
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Containerizing Next.js applications
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+📌 Conclusion
+
+This project demonstrates a realistic documentation portal with modern Next.js best practices.
+It balances performance, scalability, and developer experience, closely reflecting how professional product documentation systems are built and deployed.
