@@ -128,6 +128,7 @@ This ensures:
 ## 🐳 Docker Setup
 
 ### Services
+
 - **app**: Next.js application
 
 ### Run with Docker
@@ -135,14 +136,18 @@ This ensures:
 docker-compose up --build -d
  
  App runs on: http://localhost:3000
+ 
 
 Healthcheck verifies app availability automatically
 
+
 ⚙ Environment Variables
+
 
 A .env.example file is included to document required environment variables.
 
 NEXT_PUBLIC_SITE_NAME=Partnr Docs
+
 NODE_ENV=development
 
 
@@ -168,6 +173,8 @@ Designing scalable documentation architecture
 Building production-ready UI with testing hooks
 
 Containerizing Next.js applications
+
+
 
 📌 Conclusion
 
